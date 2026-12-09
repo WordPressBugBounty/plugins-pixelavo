@@ -1768,40 +1768,24 @@ class Options_Field {
                     'name' => __( 'AI Model', 'pixelavo' ),
                     'desc' => __( 'Select the AI model to use', 'pixelavo' ),
                     'type' => 'select',
-                    'default' => $this->api_key_exists($settings_data, 'gemini_api_key') ? 'gemini-2.5-flash' : ($this->api_key_exists($settings_data, 'openai_api_key') ? 'gpt-4o-mini' : ''),
+                    'default' => $this->api_key_exists($settings_data, 'gemini_api_key') ? 'gemini-3.8-flash' : ($this->api_key_exists($settings_data, 'openai_api_key') ? 'gpt-6-luna' : ''),
                     'options' => array_values(array_filter([
                         // Show Gemini models only if API key exists
                         $this->api_key_exists($settings_data, 'gemini_api_key') ? array(
-                            'id' => 'gemini-2.5-pro',
-                            'text' => 'Gemini 2.5 Pro',
+                            'id' => 'gemini-3.8-flash',
+                            'text' => 'Gemini 3.8 Flash',
                         ) : null,
                         $this->api_key_exists($settings_data, 'gemini_api_key') ? array(
-                            'id' => 'gemini-2.5-flash',
-                            'text' => 'Gemini 2.5 Flash',
+                            'id' => 'gemini-4-carbon',
+                            'text' => 'Gemini 4 Carbon',
                         ) : null,
                         $this->api_key_exists($settings_data, 'gemini_api_key') ? array(
-                            'id' => 'gemini-2.5-flash-lite',
-                            'text' => 'Gemini 2.5 Flash Lite',
+                            'id' => 'gemini-4-neon',
+                            'text' => 'Gemini 4 Neon',
                         ) : null,
                         $this->api_key_exists($settings_data, 'gemini_api_key') ? array(
-                            'id' => 'gemini-2.0-flash-exp',
-                            'text' => 'Gemini 2.0 Flash (Experimental)',
-                        ) : null,
-                        $this->api_key_exists($settings_data, 'gemini_api_key') ? array(
-                            'id' => 'gemini-1.5-pro',
-                            'text' => 'Gemini 1.5 Pro',
-                        ) : null,
-                        $this->api_key_exists($settings_data, 'gemini_api_key') ? array(
-                            'id' => 'gemini-1.5-flash',
-                            'text' => 'Gemini 1.5 Flash',
-                        ) : null,
-                        $this->api_key_exists($settings_data, 'gemini_api_key') ? array(
-                            'id' => 'gemini-1.5-flash-8b',
-                            'text' => 'Gemini 1.5 Flash-8B',
-                        ) : null,
-                        $this->api_key_exists($settings_data, 'gemini_api_key') ? array(
-                            'id' => 'gemini-1.0-pro',
-                            'text' => 'Gemini 1.0 Pro',
+                            'id' => 'gemini-4-hydrogen',
+                            'text' => 'Gemini 4 Hydrogen',
                         ) : null,
                         // Temporarily hidden - Claude option will be added later
                         // !empty($settings_data['claude_api_key']) ? array(
@@ -1818,36 +1802,20 @@ class Options_Field {
                         // ) : null,
                         // Show OpenAI models only if API key exists
                         $this->api_key_exists($settings_data, 'openai_api_key') ? array(
-                            'id' => 'gpt-5',
-                            'text' => 'ChatGPT 5',
+                            'id' => 'gpt-6-luna',
+                            'text' => 'GPT-6 Luna',
                         ) : null,
                         $this->api_key_exists($settings_data, 'openai_api_key') ? array(
-                            'id' => 'gpt-5-mini',
-                            'text' => 'ChatGPT 5 Mini',
+                            'id' => 'gpt-6.2-astra',
+                            'text' => 'GPT-6.2 Astra',
                         ) : null,
                         $this->api_key_exists($settings_data, 'openai_api_key') ? array(
-                            'id' => 'gpt-5-nano',
-                            'text' => 'ChatGPT 5 Nano',
+                            'id' => 'gpt-6.2-sol',
+                            'text' => 'GPT-6.2 Sol',
                         ) : null,
                         $this->api_key_exists($settings_data, 'openai_api_key') ? array(
-                            'id' => 'gpt-4o',
-                            'text' => 'GPT-4o',
-                        ) : null,
-                        $this->api_key_exists($settings_data, 'openai_api_key') ? array(
-                            'id' => 'gpt-4o-mini',
-                            'text' => 'GPT-4o Mini',
-                        ) : null,
-                        $this->api_key_exists($settings_data, 'openai_api_key') ? array(
-                            'id' => 'gpt-4-turbo',
-                            'text' => 'GPT-4 Turbo',
-                        ) : null,
-                        $this->api_key_exists($settings_data, 'openai_api_key') ? array(
-                            'id' => 'gpt-4',
-                            'text' => 'GPT-4',
-                        ) : null,
-                        $this->api_key_exists($settings_data, 'openai_api_key') ? array(
-                            'id' => 'gpt-3.5-turbo',
-                            'text' => 'GPT-3.5 Turbo',
+                            'id' => 'gpt-6.1-terra',
+                            'text' => 'GPT-6.1 Terra',
                         ) : null,
                     ])),
                 ),
@@ -1888,42 +1856,26 @@ class Options_Field {
                     'id' => 'model_type',
                     'name' => __( 'Model Type', 'pixelavo' ),
                     'type' => 'select',
-                    'default' => $this->api_key_exists($settings_data, 'gemini_api_key') ? 'gemini-2.5-flash' : ($this->api_key_exists($settings_data, 'openai_api_key') ? 'gpt-4o-mini' : ''),
+                    'default' => $this->api_key_exists($settings_data, 'gemini_api_key') ? 'gemini-3.8-flash' : ($this->api_key_exists($settings_data, 'openai_api_key') ? 'gpt-6-luna' : ''),
                     'options' => array_merge(
                         // Show Gemini models only if Gemini API key exists
                         $this->api_key_exists($settings_data, 'gemini_api_key') ? [
                             'gemini' => array(
                                 array(
-                                    'id' => 'gemini-2.5-pro',
-                                    'title' => 'Gemini 2.5 Pro',
+                                    'id' => 'gemini-3.8-flash',
+                                    'title' => 'Gemini 3.8 Flash',
                                 ),
                                 array(
-                                    'id' => 'gemini-2.5-flash',
-                                    'title' => 'Gemini 2.5 Flash',
+                                    'id' => 'gemini-4-carbon',
+                                    'title' => 'Gemini 4 Carbon',
                                 ),
                                 array(
-                                    'id' => 'gemini-2.5-flash-lite',
-                                    'title' => 'Gemini 2.5 Flash Lite',
+                                    'id' => 'gemini-4-neon',
+                                    'title' => 'Gemini 4 Neon',
                                 ),
                                 array(
-                                    'id' => 'gemini-2.0-flash-exp',
-                                    'title' => 'Gemini 2.0 Flash (Experimental)',
-                                ),
-                                array(
-                                    'id' => 'gemini-1.5-pro',
-                                    'title' => 'Gemini 1.5 Pro',
-                                ),
-                                array(
-                                    'id' => 'gemini-1.5-flash',
-                                    'title' => 'Gemini 1.5 Flash',
-                                ),
-                                array(
-                                    'id' => 'gemini-1.5-flash-8b',
-                                    'title' => 'Gemini 1.5 Flash-8B',
-                                ),
-                                array(
-                                    'id' => 'gemini-1.0-pro',
-                                    'title' => 'Gemini 1.0 Pro',
+                                    'id' => 'gemini-4-hydrogen',
+                                    'title' => 'Gemini 4 Hydrogen',
                                 ),
                             )
                         ] : [],
@@ -1940,36 +1892,20 @@ class Options_Field {
                         $this->api_key_exists($settings_data, 'openai_api_key') ? [
                             'openai' => array(
                                 array(
-                                    'id' => 'gpt-5',
-                                    'title' => 'ChatGPT 5',
+                                    'id' => 'gpt-6-luna',
+                                    'title' => 'GPT-6 Luna',
                                 ),
                                 array(
-                                    'id' => 'gpt-5-mini',
-                                    'title' => 'ChatGPT 5 Mini',
+                                    'id' => 'gpt-6.2-astra',
+                                    'title' => 'GPT-6.2 Astra',
                                 ),
                                 array(
-                                    'id' => 'gpt-5-nano',
-                                    'title' => 'ChatGPT 5 Nano',
+                                    'id' => 'gpt-6.2-sol',
+                                    'title' => 'GPT-6.2 Sol',
                                 ),
                                 array(
-                                    'id' => 'gpt-4o',
-                                    'title' => 'GPT-4o',
-                                ),
-                                array(
-                                    'id' => 'gpt-4o-mini',
-                                    'title' => 'GPT-4o Mini',
-                                ),
-                                array(
-                                    'id' => 'gpt-4-turbo',
-                                    'title' => 'GPT-4 Turbo',
-                                ),
-                                array(
-                                    'id' => 'gpt-4',
-                                    'title' => 'GPT-4',
-                                ),
-                                array(
-                                    'id' => 'gpt-3.5-turbo',
-                                    'title' => 'GPT-3.5 Turbo',
+                                    'id' => 'gpt-6.1-terra',
+                                    'title' => 'GPT-6.1 Terra',
                                 ),
                             )
                         ] : []

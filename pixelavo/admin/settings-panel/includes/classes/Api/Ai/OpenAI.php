@@ -21,7 +21,7 @@ class OpenAI {
     /**
      * Model name
      */
-    private const MODEL = 'gpt-4o-mini';
+    private const MODEL = 'gpt-6-luna';
     
     /**
      * Default timeout for API requests (seconds)
@@ -49,9 +49,6 @@ class OpenAI {
     public function request( $message, $api_key, $model = self::MODEL ) {
         $url = self::BASE_URL;
 
-        // Map our model names to actual OpenAI model names
-        $model = $this->map_model_name( $model );
-
         $body = [
             'model' => $model,
             'messages' => [
@@ -60,7 +57,6 @@ class OpenAI {
                     'content' => $message
                 ]
             ],
-            'temperature' => 0.7,
         ];
 
         $response = wp_remote_post( $url, [
@@ -74,32 +70,6 @@ class OpenAI {
         ]);
 
         return $response;
-    }
-
-    /**
-     * Map our model names to actual OpenAI API model names
-     *
-     * @param string $model Our model name
-     * @return string Actual OpenAI model name
-     */
-    private function map_model_name( $model ) {
-        $model_mapping = [
-            // ChatGPT 5 models (when available)
-            'gpt-5' => 'gpt-4o', // Fallback to GPT-4o for now as GPT-5 isn't fully released
-            'gpt-5-mini' => 'gpt-4o-mini', // Fallback to GPT-4o Mini
-            'gpt-5-nano' => 'gpt-4o-mini', // Fallback to GPT-4o Mini
-
-            // GPT-4 models
-            'gpt-4o' => 'gpt-4o',
-            'gpt-4o-mini' => 'gpt-4o-mini',
-            'gpt-4-turbo' => 'gpt-4-turbo-preview',
-            'gpt-4' => 'gpt-4',
-
-            // GPT-3.5 models
-            'gpt-3.5-turbo' => 'gpt-3.5-turbo',
-        ];
-
-        return isset( $model_mapping[$model] ) ? $model_mapping[$model] : $model;
     }
 
     /**

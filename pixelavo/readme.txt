@@ -4,7 +4,7 @@ Tags: facebook pixel, meta pixel, conversion tracking, server side tracking, Woo
 Requires at least: 5.0
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 1.5.8
+Stable tag: 1.5.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -190,6 +190,12 @@ This plugin connects to several third-party services to provide enhanced functio
 By using this plugin, you acknowledge that data may be transmitted to the above-mentioned third-party services only when you explicitly consent to diagnostic data sharing or when generating product feeds.
 
 == Changelog ==
+
+= Version: 1.5.9 - Date: 09-12-2026 =
+* Fixed: The tracking script is no longer loaded for excluded user roles, which caused "fbq is not defined" console errors and rejected requests.
+* Updated: AI models. Gemini 4 Carbon, Gemini 4 Neon, Gemini 4 Hydrogen and Gemini 3.8 Flash, and GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna replace the retired models. Models saved in earlier versions are switched to the closest current model automatically.
+* Fixed: OpenAI requests failing with a "temperature" error on the GPT-6 models.
+* Fixed: The AI chat history sidebar shrinking below its set width.
 
 = Version: 1.5.8 - Date: 25-11-2026 =
 * Fixed: Purchase, Refund and Subscription server events sent from a payment webhook, scheduled task or admin action now use the customer's IP address and browser recorded at checkout instead of the server's or admin's.

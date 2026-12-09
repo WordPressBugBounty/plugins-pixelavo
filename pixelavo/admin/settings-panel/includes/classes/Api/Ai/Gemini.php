@@ -21,7 +21,7 @@ class Gemini {
     /**
      * Model name
      */
-    private const MODEL = 'gemini-2.5-flash';
+    private const MODEL = 'gemini-3.8-flash';
     
     /**
      * Default timeout for API requests (seconds)

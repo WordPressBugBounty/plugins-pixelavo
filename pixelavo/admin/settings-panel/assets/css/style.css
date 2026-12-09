@@ -2652,6 +2652,8 @@ span.pixelavo-opt-loader {
     padding-inline: 20px;
     display: flex;
     flex-direction: column;
+    flex: 1 0 350px;
+    max-width: 350px;
 }
 .pixelavo-ad-chat-sidebar-header {
     display: flex;

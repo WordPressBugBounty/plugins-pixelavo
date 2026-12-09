@@ -49,6 +49,7 @@ final class Base {
         add_action('admin_init', [$this, 'show_rating_notice']);
         add_action('admin_init', [$this, 'show_promo_notice']);
         add_action('admin_init', [$this, 'ensure_ai_tables_exist']);
+        add_action('admin_init', [$this, 'migrate_ai_models']);
         add_action('admin_init', [$this, 'init_security_notices']);
         // add_action('admin_head', [$this, 'halloween_notice']); // leave for another offer banner 
         /**
@@ -146,7 +147,7 @@ final class Base {
      * @return void
      */
     function scripts() {
-        if(pixelavo_pixel_status()) {
+        if(pixelavo_pixel_status() && !pixelavo_check_exclude_roles()) {
             wp_enqueue_script('pixelavo', PIXELAVO_DIR_URL . 'assets/public/js/main.js', ['jquery'], PIXELAVO_VERSION, true);
             wp_localize_script('pixelavo', 'pixelavo', [
                 'ajax_url' => admin_url('admin-ajax.php'),
@@ -310,6 +311,42 @@ final class Base {
 
         // Set transient to avoid repeated checks (expires in 12 hours)
         set_transient('pixelavo_ai_tables_checked', true, 12 * HOUR_IN_SECONDS);
+    }
+
+    /**
+     * One-time: reset saved AI models that are no longer offered to the provider's default.
+     * @return void
+     */
+    public function migrate_ai_models() {
+        if (get_option('pixelavo_ai_models_migrated')) {
+            return;
+        }
+
+        $defaults = ['gpt' => 'gpt-6-luna', 'gemini' => 'gemini-3.8-flash'];
+        $current = ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna', 'gemini-4-carbon', 'gemini-4-neon', 'gemini-4-hydrogen', 'gemini-3.8-flash'];
+
+        foreach (['pixelavo_settings', 'pixelavo_ai_consultant', 'pixelavo_ad_diagnostic_tool'] as $option) {
+            $saved = get_option($option);
+            if (!is_array($saved)) {
+                continue;
+            }
+            $changed = false;
+            foreach (['ai_model', 'model_type'] as $key) {
+                if (empty($saved[$key]) || !is_string($saved[$key]) || in_array($saved[$key], $current, true)) {
+                    continue;
+                }
+                $provider = explode('-', $saved[$key], 2)[0];
+                if (isset($defaults[$provider])) {
+                    $saved[$key] = $defaults[$provider];
+                    $changed = true;
+                }
+            }
+            if ($changed) {
+                update_option($option, $saved);
+            }
+        }
+
+        update_option('pixelavo_ai_models_migrated', 1);
     }
 
     /**
